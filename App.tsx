@@ -622,7 +622,7 @@ Hãy bắt đầu tạo mã HTML cho ĐỀ SỐ ${versionIndex + 1}.`;
 
       const generatePromises = Array.from({ length: numberOfTestsToGenerate }).map((_, i) => {
           return ai.models.generateContent({
-            model: 'gemini-3-pro-preview',
+            model: 'gemini-3.1-pro-preview',
             contents: getPromptForVersion(i),
           });
       });
@@ -653,7 +653,7 @@ Hãy bắt đầu tạo mã HTML cho ĐỀ SỐ ${versionIndex + 1}.`;
         Đầu ra là mã HTML. Đừng dùng Markdown.
         --- HTML CẦN DỊCH ---
         ${currentTestContent}`;
-        const response = await ai.models.generateContent({ model: 'gemini-3-pro-preview', contents: translationPrompt });
+        const response = await ai.models.generateContent({ model: 'gemini-3.1-pro-preview', contents: translationPrompt });
         const newEnglishTests = [...generatedEnglishTests];
         newEnglishTests[currentTestIndex] = response.text;
         setGeneratedEnglishTests(newEnglishTests);
