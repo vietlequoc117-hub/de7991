@@ -620,15 +620,36 @@ ${matrixPromptData}
 Hãy bắt đầu tạo mã HTML cho ĐỀ SỐ ${versionIndex + 1}.`;
       };
 
-      const generatePromises = Array.from({ length: numberOfTestsToGenerate }).map((_, i) => {
-          return ai.models.generateContent({
-            model: 'gemini-3.1-pro-preview',
-            contents: getPromptForVersion(i),
-          });
-      });
-
-      const responses = await Promise.all(generatePromises);
-      const generatedContents = responses.map(response => response.text || "");
+      const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
+      const generatedContents: string[] = [];
+      for (let i = 0; i < numberOfTestsToGenerate; i++) {
+        let success = false;
+        let attempts = 0;
+        let responseText = "";
+        while (!success && attempts < 4) {
+          try {
+            const response = await ai.models.generateContent({
+              model: 'gemini-3.6-flash',
+              contents: getPromptForVersion(i),
+            });
+            responseText = response.text || "";
+            success = true;
+          } catch (error: any) {
+            attempts++;
+            const errorStr = JSON.stringify(error) + String(error);
+            if ((errorStr.includes('429') || errorStr.includes('RESOURCE_EXHAUSTED')) && attempts < 4) {
+              console.warn(`Rate limit hit on test ${i + 1}, retrying attempt ${attempts + 1}...`);
+              await delay(3000 * attempts); // Exponential backoff: 3s, 6s, 9s
+            } else {
+              throw error;
+            }
+          }
+        }
+        generatedContents.push(responseText);
+        if (i < numberOfTestsToGenerate - 1) {
+            await delay(2000);
+        }
+      }
 
       setGeneratedTests(generatedContents);
       setGeneratedEnglishTests(new Array(generatedContents.length).fill(null));
@@ -653,9 +674,30 @@ Hãy bắt đầu tạo mã HTML cho ĐỀ SỐ ${versionIndex + 1}.`;
         Đầu ra là mã HTML. Đừng dùng Markdown.
         --- HTML CẦN DỊCH ---
         ${currentTestContent}`;
-        const response = await ai.models.generateContent({ model: 'gemini-3.1-pro-preview', contents: translationPrompt });
+        let success = false;
+        let attempts = 0;
+        let responseText = "";
+        const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
+        
+        while (!success && attempts < 4) {
+          try {
+            const response = await ai.models.generateContent({ model: 'gemini-3.6-flash', contents: translationPrompt });
+            responseText = response.text || "";
+            success = true;
+          } catch (error: any) {
+            attempts++;
+            const errorStr = JSON.stringify(error) + String(error);
+            if ((errorStr.includes('429') || errorStr.includes('RESOURCE_EXHAUSTED')) && attempts < 4) {
+              console.warn(`Rate limit hit on translation, retrying attempt ${attempts + 1}...`);
+              await delay(3000 * attempts);
+            } else {
+              throw error;
+            }
+          }
+        }
+
         const newEnglishTests = [...generatedEnglishTests];
-        newEnglishTests[currentTestIndex] = response.text;
+        newEnglishTests[currentTestIndex] = responseText;
         setGeneratedEnglishTests(newEnglishTests);
         setDisplayLanguage('en');
     } catch (error) {
