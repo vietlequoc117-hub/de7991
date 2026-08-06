@@ -3,11 +3,16 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
-  // Đọc biến từ file .env ở máy cá nhân
   const env = loadEnv(mode, '.', '');
-  
-  // Ưu tiên lấy từ hệ thống Vercel (process.env), nếu không có mới lấy từ file .env local (env)
-  const apiKey = process.env.GEMINI_API_KEY || env.GEMINI_API_KEY || process.env.API_KEY || env.API_KEY || '';
+
+  // Tự động tìm API Key ở mọi vị trí có thể có
+  const apiKey = 
+    process.env.GEMINI_API_KEY || 
+    process.env.VITE_GEMINI_API_KEY || 
+    process.env.API_KEY || 
+    env.GEMINI_API_KEY || 
+    env.VITE_GEMINI_API_KEY || 
+    env.API_KEY || '';
 
   return {
     server: {
@@ -17,7 +22,9 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     define: {
       'process.env.API_KEY': JSON.stringify(apiKey),
-      'process.env.GEMINI_API_KEY': JSON.stringify(apiKey)
+      'process.env.GEMINI_API_KEY': JSON.stringify(apiKey),
+      'import.meta.env.VITE_GEMINI_API_KEY': JSON.stringify(apiKey),
+      'import.meta.env.GEMINI_API_KEY': JSON.stringify(apiKey),
     },
     resolve: {
       alias: {
