@@ -60,6 +60,11 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
 
   const handleDifficultyChange = (level: string) => {
     setDifficulty(level);
+    if (level === 'Cơ bản') {
+      setScoreConfig({ mc: 6.0, tf: 4.0, sa: 0.0, essay: 0.0 });
+    } else if (level === 'Nâng cao' || level === 'HSG') {
+      setScoreConfig({ mc: 15.0, tf: 5.0, sa: 0.0, essay: 0.0 });
+    }
   };
   
   const handleScoreChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -74,6 +79,10 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
     return (scoreConfig.mc || 0) + (scoreConfig.tf || 0) + (scoreConfig.sa || 0) + (scoreConfig.essay || 0);
   }, [scoreConfig]);
 
+  const targetTotal = useMemo(() => {
+    return difficulty === 'Cơ bản' ? 10 : 20;
+  }, [difficulty]);
+
 
   const handleSubmit = () => {
     if (selectedGrades.length === 0) {
@@ -84,8 +93,8 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
       alert("Vui lòng chọn ít nhất một bài học để tạo ma trận.");
       return;
     }
-     if (totalScore !== 10) {
-        alert(`Tổng số điểm phải bằng 10. Hiện tại là ${totalScore.toFixed(2)}.`);
+    if (totalScore !== targetTotal) {
+        alert(`Tổng số điểm cho chế độ ${difficulty} phải bằng ${targetTotal}. Hiện tại là ${totalScore.toFixed(2)}.`);
         return;
     }
     const gradeStr = selectedGrades.length > 1 ? selectedGrades.sort().join(', ') : selectedGrades[0];
@@ -120,7 +129,7 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
 
         <div className="mb-8 p-4 border border-gray-300 rounded-lg bg-gray-50">
             <h2 className="text-xl font-bold text-blue-800 mb-4 text-center">2. Phân bổ điểm</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label htmlFor="mc" className="block text-sm font-medium text-gray-700">TNKQ: Nhiều lựa chọn</label>
                     <input type="number" name="mc" id="mc" value={scoreConfig.mc} onChange={handleScoreChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" step="0.25" min="0"/>
@@ -133,13 +142,9 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
                     <label htmlFor="sa" className="block text-sm font-medium text-gray-700">TNKQ: Trả lời ngắn</label>
                     <input type="number" name="sa" id="sa" value={scoreConfig.sa} onChange={handleScoreChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" step="0.25" min="0"/>
                 </div>
-                <div>
-                    <label htmlFor="essay" className="block text-sm font-medium text-gray-700">Tự luận (TL)</label>
-                    <input type="number" name="essay" id="essay" value={scoreConfig.essay} onChange={handleScoreChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" step="0.5" min="0"/>
-                </div>
             </div>
-            <div className={`mt-4 text-center font-bold text-lg ${totalScore === 10 ? 'text-green-600' : 'text-red-600'}`}>
-                Tổng điểm: {totalScore.toFixed(2)} / 10
+            <div className={`mt-4 text-center font-bold text-lg ${totalScore === targetTotal ? 'text-green-600' : 'text-red-600'}`}>
+                Tổng điểm: {totalScore.toFixed(2)} / {targetTotal}
             </div>
         </div>
 
@@ -208,6 +213,7 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
               <div className="mt-4 p-4 bg-orange-50 border border-orange-200 rounded-lg text-sm text-gray-700 max-w-2xl mx-auto">
                 <p className="font-bold text-orange-900 mb-2">Quy định chế độ Cơ bản (Học sinh đại trà):</p>
                 <ul className="list-disc pl-5 space-y-1">
+                  <li><b>Phân bổ điểm:</b> 6 điểm TNKQ - 4 điểm Đúng/Sai (Tổng 10/10 điểm).</li>
                   <li><b>Phần I (Trắc nghiệm 4 đáp án 1 lựa chọn):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
                   <li><b>Phần II (Trắc nghiệm Đúng/Sai):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
                 </ul>
@@ -217,6 +223,7 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
               <div className="mt-4 p-4 bg-purple-50 border border-purple-200 rounded-lg text-sm text-gray-700 max-w-2xl mx-auto">
                 <p className="font-bold text-purple-900 mb-2">Quy định chế độ Nâng cao (Học sinh khá giỏi):</p>
                 <ul className="list-disc pl-5 space-y-1">
+                  <li><b>Phân bổ điểm:</b> 15 điểm TNKQ - 5 điểm Đúng/Sai (Tổng 20/20 điểm).</li>
                   <li><b>Độ khó & Phân hóa:</b> Yêu cầu tư duy suy luận, phân tích, tổng hợp và ứng dụng thực tiễn phức tạp hơn.</li>
                   <li><b>Phần I (Trắc nghiệm 4 đáp án 1 lựa chọn):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
                   <li><b>Phần II (Trắc nghiệm Đúng/Sai):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
@@ -228,6 +235,7 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
               <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-gray-700 max-w-2xl mx-auto">
                 <p className="font-bold text-red-900 mb-2">Quy định chế độ HSG (Học sinh giỏi xuất sắc):</p>
                 <ul className="list-disc pl-5 space-y-1">
+                  <li><b>Phân bổ điểm:</b> 15 điểm TNKQ - 5 điểm Đúng/Sai (Tổng 20/20 điểm).</li>
                   <li><b>Độ khó & Phân hóa:</b> Độ phân hóa cực cao, yêu cầu tư duy thuật toán sâu sắc, tối ưu hóa và bài toán hóc búa/chuyên sâu.</li>
                   <li><b>Phần I (Trắc nghiệm 4 đáp án 1 lựa chọn):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
                   <li><b>Phần II (Trắc nghiệm Đúng/Sai):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
