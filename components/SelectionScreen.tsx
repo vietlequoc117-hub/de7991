@@ -204,6 +204,37 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onGenerate }) => {
                     </button>
                 ))}
             </div>
+            {difficulty === 'Cơ bản' && (
+              <div className="mt-4 p-4 bg-orange-50 border border-orange-200 rounded-lg text-sm text-gray-700 max-w-2xl mx-auto">
+                <p className="font-bold text-orange-900 mb-2">Quy định chế độ Cơ bản (Học sinh đại trà):</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li><b>Phần I (Trắc nghiệm 4 đáp án 1 lựa chọn):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
+                  <li><b>Phần II (Trắc nghiệm Đúng/Sai):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
+                </ul>
+              </div>
+            )}
+            {difficulty === 'Nâng cao' && (
+              <div className="mt-4 p-4 bg-purple-50 border border-purple-200 rounded-lg text-sm text-gray-700 max-w-2xl mx-auto">
+                <p className="font-bold text-purple-900 mb-2">Quy định chế độ Nâng cao (Học sinh khá giỏi):</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li><b>Độ khó & Phân hóa:</b> Yêu cầu tư duy suy luận, phân tích, tổng hợp và ứng dụng thực tiễn phức tạp hơn.</li>
+                  <li><b>Phần I (Trắc nghiệm 4 đáp án 1 lựa chọn):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
+                  <li><b>Phần II (Trắc nghiệm Đúng/Sai):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
+                  <li><b>Lời giải thích:</b> Kèm theo lời giải thích chi tiết cho từng câu hỏi.</li>
+                </ul>
+              </div>
+            )}
+            {difficulty === 'HSG' && (
+              <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-gray-700 max-w-2xl mx-auto">
+                <p className="font-bold text-red-900 mb-2">Quy định chế độ HSG (Học sinh giỏi xuất sắc):</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li><b>Độ khó & Phân hóa:</b> Độ phân hóa cực cao, yêu cầu tư duy thuật toán sâu sắc, tối ưu hóa và bài toán hóc búa/chuyên sâu.</li>
+                  <li><b>Phần I (Trắc nghiệm 4 đáp án 1 lựa chọn):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
+                  <li><b>Phần II (Trắc nghiệm Đúng/Sai):</b> Mức Biết (1 dòng); Mức Hiểu (1 đến 2 dòng); Mức Vận dụng (2 đến 3 dòng).</li>
+                  <li><b>Lời giải thích:</b> Bắt buộc có lời giải thích chi tiết chuyên sâu, phân tích lập luận logic/thuật toán.</li>
+                </ul>
+              </div>
+            )}
         </div>
 
 

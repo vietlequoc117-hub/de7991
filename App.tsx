@@ -368,7 +368,7 @@ const App: React.FC = () => {
         const topicStartRow = currentRowIndex;
         if (!topic.units || topic.units.length === 0) return;
         topic.units.forEach((unit, unitIndex) => {
-            const formatCellForSpec = (cell: CellData) => cell.questions === 0 ? null : `${cell.questions}\n(${Number(cell.score.toFixed(2))})`;
+            const formatCellForSpec = (cell: CellData) => cell.questions === 0 ? null : `${cell.questions}(${Number(cell.score.toFixed(2))})`;
             const allRequirements = [unit.requirements?.know, unit.requirements?.understand, unit.requirements?.apply].filter(req => req && req.trim() !== '').join('\n');
             const formattedRequirements = allRequirements.split('\n').filter(line => line.trim() !== '').map(line => `- ${line.trim()}`).join('\n');
             const finalRequirements = formattedRequirements || '- Yêu cầu cần đạt chưa được xác định.';
@@ -401,6 +401,50 @@ const App: React.FC = () => {
 
     const ws = XLSX.utils.aoa_to_sheet(ws_data);
     ws['!merges'] = merges;
+    
+    if (ws['!ref']) {
+      const range = XLSX.utils.decode_range(ws['!ref'] as string);
+      for (let R = range.s.r; R <= range.e.r; ++R) {
+        for (let C = range.s.c; C <= range.e.c; ++C) {
+          const cell_address = { c: C, r: R };
+          const cell_ref = XLSX.utils.encode_cell(cell_address);
+          if (!ws[cell_ref]) {
+            ws[cell_ref] = { t: "s", v: "" };
+          }
+          
+          ws[cell_ref].s = {
+            font: { name: "Times New Roman", sz: 12 },
+            border: {
+              top: { style: "thin" },
+              bottom: { style: "thin" },
+              left: { style: "thin" },
+              right: { style: "thin" }
+            },
+            alignment: {
+              vertical: "center",
+              horizontal: C === 3 && R > 3 ? "left" : "center",
+              wrapText: true
+            }
+          };
+          
+          if (R <= 3 || (R >= ws_data.length - 3)) {
+              ws[cell_ref].s.font.bold = true;
+              if (R <= 3) ws[cell_ref].s.alignment.horizontal = "center";
+          }
+        }
+      }
+      
+      ws['!cols'] = [
+          { wch: 5 },
+          { wch: 25 },
+          { wch: 25 },
+          { wch: 45 },
+      ];
+      for (let i = 4; i <= range.e.c; i++) {
+          ws['!cols'].push({ wch: 10 });
+      }
+    }
+
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "BanDacTa");
     XLSX.writeFile(wb, `BanDacTa_TinHoc${selectedGrade}_TuDong.xlsx`);
@@ -482,6 +526,49 @@ const App: React.FC = () => {
     const totalRowStart = ws_data.length - 3;
     merges.push({ s: { r: totalRowStart, c: 0 }, e: { r: totalRowStart, c: 2 } }, { s: { r: totalRowStart + 1, c: 0 }, e: { r: totalRowStart + 1, c: 2 } }, { s: { r: totalRowStart + 2, c: 0 }, e: { r: totalRowStart + 2, c: 2 } });
     ws['!merges'] = merges;
+    
+    if (ws['!ref']) {
+      const range = XLSX.utils.decode_range(ws['!ref'] as string);
+      for (let R = range.s.r; R <= range.e.r; ++R) {
+        for (let C = range.s.c; C <= range.e.c; ++C) {
+          const cell_address = { c: C, r: R };
+          const cell_ref = XLSX.utils.encode_cell(cell_address);
+          if (!ws[cell_ref]) {
+            ws[cell_ref] = { t: "s", v: "" };
+          }
+          
+          ws[cell_ref].s = {
+            font: { name: "Times New Roman", sz: 12 },
+            border: {
+              top: { style: "thin" },
+              bottom: { style: "thin" },
+              left: { style: "thin" },
+              right: { style: "thin" }
+            },
+            alignment: {
+              vertical: "center",
+              horizontal: C === 2 && R > 3 ? "left" : "center",
+              wrapText: true
+            }
+          };
+          
+          if (R <= 3 || (R >= ws_data.length - 3)) {
+              ws[cell_ref].s.font.bold = true;
+              if (R <= 3) ws[cell_ref].s.alignment.horizontal = "center";
+          }
+        }
+      }
+      
+      ws['!cols'] = [
+          { wch: 5 },
+          { wch: 25 },
+          { wch: 35 },
+      ];
+      for (let i = 3; i <= range.e.c; i++) {
+          ws['!cols'].push({ wch: 8 });
+      }
+    }
+
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "MaTranDeKiemTra");
     XLSX.writeFile(wb, `MaTran_TinHoc${selectedGrade}_TuDong.xlsx`);
@@ -541,11 +628,40 @@ const App: React.FC = () => {
       const getPromptForVersion = (versionIndex: number) => {
         let difficultyInstruction = '';
         if (selectedDifficulty === 'Cơ bản') {
-            difficultyInstruction = `- ĐỘ KHÓ: Cơ bản. Đề thi hướng tới học sinh đại trà. Các câu hỏi nhận biết và thông hiểu cần rõ ràng, dễ hiểu. Vận dụng ở mức độ cơ bản.`;
+            difficultyInstruction = `- ĐỘ KHÓ: Cơ bản. Đề thi hướng tới học sinh đại trà. Các câu hỏi nhận biết và thông hiểu cần rõ ràng, dễ hiểu. Vận dụng ở mức độ cơ bản.
+- QUY ĐỊNH CHI TIẾT VỀ ĐỘ DÀI VÀ QUY MÔ CÂU HỎI KHI CHỌN CHẾ ĐỘ CƠ BẢN:
+  + Phần I: Câu hỏi trắc nghiệm 4 đáp án 1 lựa chọn:
+    • Mức Biết: độ dài khoảng 1 dòng.
+    • Mức Hiểu: độ dài khoảng 1 đến 2 dòng.
+    • Mức Vận dụng: độ dài khoảng 2 đến 3 dòng.
+  + Phần II: Câu hỏi trắc nghiệm Đúng/Sai:
+    • Mức Biết: độ dài khoảng 1 dòng.
+    • Mức Hiểu: độ dài khoảng 1 đến 2 dòng.
+    • Mức Vận dụng: độ dài khoảng 2 đến 3 dòng.`;
         } else if (selectedDifficulty === 'Nâng cao') {
-            difficultyInstruction = `- ĐỘ KHÓ: Nâng cao. Đề thi hướng tới học sinh khá giỏi. Tăng cường các câu hỏi yêu cầu suy luận, phân tích, và vận dụng vào các tình huống thực tiễn phức tạp hơn.`;
+            difficultyInstruction = `- ĐỘ KHÓ: Nâng cao. Đề thi hướng tới học sinh khá giỏi với độ khó chuẩn xác, phân hóa rõ rệt so với chế độ Cơ bản. Tăng cường các câu hỏi yêu cầu suy luận, phân tích, tổng hợp kiến thức và vận dụng vào các tình huống thực tiễn phức tạp hơn.
+- QUY ĐỊNH CHI TIẾT VỀ ĐỘ DÀI VÀ QUY MÔ CÂU HỎI KHI CHỌN CHẾ ĐỘ NÂNG CAO:
+  + Phần I: Câu hỏi trắc nghiệm 4 đáp án 1 lựa chọn:
+    • Mức Biết: độ dài khoảng 1 dòng.
+    • Mức Hiểu: độ dài khoảng 1 đến 2 dòng.
+    • Mức Vận dụng: độ dài khoảng 2 đến 3 dòng.
+  + Phần II: Câu hỏi trắc nghiệm Đúng/Sai:
+    • Mức Biết: độ dài khoảng 1 dòng.
+    • Mức Hiểu: độ dài khoảng 1 đến 2 dòng.
+    • Mức Vận dụng: độ dài khoảng 2 đến 3 dòng.
+  + BẮT BỘC: Mỗi câu hỏi ở chế độ Nâng cao phải kèm theo lời giải thích chi tiết, rõ ràng cho đáp án đúng/sai.`;
         } else if (selectedDifficulty === 'HSG') {
-            difficultyInstruction = `- ĐỘ KHÓ: Học sinh giỏi (HSG). Đề thi có độ phân hóa cao, đòi hỏi tư duy thuật toán sâu sắc, khả năng tối ưu hóa và giải quyết các bài toán hóc búa, các tình huống thực tế mang tính thách thức cao.`;
+            difficultyInstruction = `- ĐỘ KHÓ: Học sinh giỏi (HSG). Đề thi dành cho học sinh giỏi xuất sắc, độ phân hóa rất cao và khác biệt hoàn toàn với chế độ Nâng cao. Đòi hỏi tư duy thuật toán sâu sắc, khả năng tối ưu hóa, tư duy phản biện, giải quyết các bài toán hóc búa, chuyên sâu và các tình huống thực tế mang tính thách thức cao.
+- QUY ĐỊNH CHI TIẾT VỀ ĐỘ DÀI VÀ QUY MÔ CÂU HỎI KHI CHỌN CHẾ ĐỘ HỌC SINH GIỎI (HSG):
+  + Phần I: Câu hỏi trắc nghiệm 4 đáp án 1 lựa chọn:
+    • Mức Biết: độ dài khoảng 1 dòng.
+    • Mức Hiểu: độ dài khoảng 1 đến 2 dòng.
+    • Mức Vận dụng: độ dài khoảng 2 đến 3 dòng.
+  + Phần II: Câu hỏi trắc nghiệm Đúng/Sai:
+    • Mức Biết: độ dài khoảng 1 dòng.
+    • Mức Hiểu: độ dài khoảng 1 đến 2 dòng.
+    • Mức Vận dụng: độ dài khoảng 2 đến 3 dòng.
+  + BẮT BỘC: Mỗi câu hỏi ở chế độ HSG phải có lời giải thích chi tiết chuyên sâu, chỉ rõ bản chất thuật toán/logic và lập luận khoa học dẫn tới đáp án.`;
         }
 
         let detailExplanationPatternMC = '';

@@ -7,451 +7,570 @@ const createEmptyUnit = (name: string, requirements?: KnowledgeUnit['requirement
         name,
         requirements,
         levels: {
-            // FIX: Corrected typo from emptycell to emptyCell.
             mc: { know: { ...emptyCell }, understand: { ...emptyCell }, apply: { ...emptyCell } },
-            // FIX: Corrected typo from emptycell to emptyCell.
             tf: { know: { ...emptyCell }, understand: { ...emptyCell }, apply: { ...emptyCell } },
-            // FIX: Corrected typo from emptycell to emptyCell.
             sa: { know: { ...emptyCell }, understand: { ...emptyCell }, apply: { ...emptyCell } },
-            // FIX: Corrected typo from emptycell to emptyCell.
             essay: { know: { ...emptyCell }, understand: { ...emptyCell }, apply: { ...emptyCell } },
         },
     };
 };
 
-const grade10Data: Topic[] = [
+export const grade10Data: Topic[] = [
+  {
+    topicName: 'Chủ đề 1. Máy tính và xã hội tri thức',
+    units: [
+      createEmptyUnit('Bài 1. Thông tin và xử lí thông tin', {
+        know: 'Nêu được sự ưu việt của việc lưu trữ, xử lí và truyền thông tin bằng dữ liệu số.',
+        understand: 'Phân biệt được thông tin và dữ liệu, nêu được ví dụ minh hoạ.',
+        apply: 'Chuyển đổi được giữa các đơn vị xử lí thông tin: B, KB, MB….'
+      }),
+      createEmptyUnit('Bài 2. Vai trò của thiết bị thông minh và tin học đối với xã hội', {
+        know: 'Nêu được ví dụ cụ thể về thiết bị thông minh.\nNhận biết được một vài thiết bị số thông dụng khác ngoài máy tính để bàn và Laptop.\nGiới thiệu các thành tựu nổi bật ở một số mốc thời gian để minh hoạ sự phát triển của ngành tin học.',
+        understand: 'Trình bày được đóng góp cơ bản của tin học đối với xã hội, nêu được ví dụ minh hoạ.\nGiải thích được vai trò của những thiết bị thông minh đối với sự phát triển của xã hội và cuộc cách mạng công nghiệp 4.0\nGiải thích được các thiết bị đó cũng là những hệ thống xử lí thông tin.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 3. Một số kiểu dữ liệu và dữ liệu kiểu văn bản', {
+        know: 'Nêu được các loại thông tin và các kiểu dữ liệu gặp trong chương trình tin học phổ thông\nBiết được các bảng mã thông dụng ASCII và Unicode.',
+        understand: 'Giải thích sơ lược về việc số hóa văn bản.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 4. Hệ nhị phân và dữ liệu số nguyên', {
+        know: 'Biết được hệ nhị phân và biểu diễn số nguyên trong máy tính',
+        understand: 'Giải thích được ứng dụng của hệ nhị phân trong tin học',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 5. Dữ liệu lôgic', {
+        know: 'Biết được giá trị và các phép toán logic AND, OR, NOT.\nBiết được biểu diễn dữ liệu logic',
+        understand: '',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 6. Dữ liệu âm thanh và hình ảnh', {
+        know: '',
+        understand: 'Giải thích được việc số hóa âm thanh\nGiải thích được số hóa hình ảnh',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 7. Thực hành sử dụng thiết bị số thông dụng', {
+        know: 'Biết được thiết bị số cá nhân thông dụng thường có những gì.\nBiết được một số tính năng tiêu biểu của thiết bị số cá nhân thông dụng',
+        understand: '',
+        apply: 'Khai thác sử dụng một số ứng dụng và dữ liệu trên các thiết bị di động như máy tính bảng (tablet), điện thoại thông minh (smartphone).'
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 2. Mạng máy tính và Internet',
+    units: [
+      createEmptyUnit('Bài 8. Mạng máy tính trong cuộc sống hiện đại', {
+        know: 'Biết được một số công nghệ dựa trên Internet như dịch vụ điện toán đám mây hay kết nối vạn vật (IoT).',
+        understand: 'Hiểu được sự khác biệt giữa mạng LAN và Internet',
+        apply: 'Biết được những thay đổi về chất lượng cuộc sống, phương thức học tập và làm việc trong xã hội khi mạng máy tính được sử dụng rộng rãi'
+      }),
+      createEmptyUnit('Bài 9. An toàn trên không gian mạng', {
+        know: 'Nêu được một vài cách phòng vệ khi bị bắt nạt trên mạng. Biết cách bảo vệ dữ liệu cá nhân.',
+        understand: 'Nêu được những nguy cơ và tác hại khi tham gia các hoạt động trên internet một cách thiếu hiểu biết và bất cẩn. Trình bày được một số cách để phòng những tác hại đó.',
+        apply: 'Trình bày được sơ lược về các phần mềm xấu (mã độc). Biết sử dụng một số cung cụ để phòng chống phần mềm xấu.'
+      }),
+      createEmptyUnit('Bài 10. Thực hành khai thác tài nguyên trên Internet', {
+        know: '',
+        understand: '',
+        apply: 'Khai thác được một số dịch vụ và tài nguyên trên internet phục vụ học tập gồm: phần mềm dịch, kho học liệu mở.'
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 3. Đạo đức, pháp luật và văn hoá trong môi trường số',
+    units: [
+      createEmptyUnit('Bài 11. Ứng xử trên môi trường số. Nghĩa vụ tôn trọng bản quyền', {
+        know: 'Biết được những vấn đề nảy sinh về đạo đức, pháp luật và văn hóa khi giao tiếp qua mạng trở nên phổ biến.',
+        understand: 'Giải thích được một số nội dung pháp lí liên quan tới việc đưa tin lên mạng và tôn trọng bản quyền thông tin, sản phẩm số.',
+        apply: ''
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 5. Giải quyết vấn đề với sự trợ giúp của máy tính',
+    units: [
+      createEmptyUnit('Bài 16. Ngôn ngữ lập trình bậc cao và Python', {
+        know: 'Biết khái niệm ngôn ngữ lập trình bậc cao và ngôn ngữ lập trình bậc cao Python.',
+        understand: 'Phân biệt được chế độ gõ lệnh trực tiếp và chế độ soạn thảo chương trình trong môi trường lập trình Python',
+        apply: 'Biết cách tạo và thực hiện một chương trình Python.'
+      }),
+      createEmptyUnit('Bài 17. Biến và lệnh gán', {
+        know: '',
+        understand: '',
+        apply: 'Biết cách thiết lập biến. Phân biệt được biến và từ khóa.\nBiết sử dụng lệnh gán và thực hiện một số phép toán trên kiểu số nguyên, số thực và xâu kí tự.'
+      }),
+      createEmptyUnit('Bài 18. Các lệnh vào ra đơn giản', {
+        know: '',
+        understand: '',
+        apply: 'Biết và thực hiện được một số lệnh vào ra đơn giản\nThực hiện được một số chuyển đổi dữ liệu giữa các kiểu dữ liệu cơ bản'
+      }),
+      createEmptyUnit('Bài 19. Câu lệnh rẽ nhánh if', {
+        know: '',
+        understand: 'Biết và trình bày được các phép toán với kiểu dự liệu logic',
+        apply: 'Biết sử dụng được lệnh rẽ nhánh if trong lập trình'
+      }),
+      createEmptyUnit('Bài 20. Câu lệnh lặp For', {
+        know: 'Biết được chức năng của lệnh lặp for và cách dùng trong Python.',
+        understand: '',
+        apply: 'Biết được ý nghĩa của vùng giá trị tạo bởi lệnh ranger().'
+      }),
+      createEmptyUnit('Bài 21. Câu lệnh lặp while', {
+        know: '',
+        understand: '',
+        apply: 'Thực hành được giải các bài toán sử dụng lệnh lặp While'
+      }),
+      createEmptyUnit('Bài 22. Kiểu dữ liệu danh sách', {
+        know: '',
+        understand: '',
+        apply: 'Thực hành được một số phương thức đơn giản trên dữ liệu danh sách'
+      }),
+      createEmptyUnit('Bài 23. Một số lệnh làm việc với dữ liệu danh sách', {
+        know: '',
+        understand: '',
+        apply: 'Thực hiện được một số phương thức thường dùng với danh sách'
+      }),
+      createEmptyUnit('Bài 24. Xâu kí tự', {
+        know: '',
+        understand: '',
+        apply: 'Thực hiện được lệnh For trên xâu kí tự'
+      }),
+      createEmptyUnit('Bài 25. Một số lệnh làm việc với xâu kí tự', {
+        know: '',
+        understand: '',
+        apply: 'Thực hiện được một số phương thức làm việc với xâu kí tự'
+      }),
+      createEmptyUnit('Bài 26. Hàm trong Python', {
+        know: '',
+        understand: '',
+        apply: 'Thực hiện được việc tạo hàm và chương trình con'
+      }),
+      createEmptyUnit('Bài 27. Tham số của hàm', {
+        know: '',
+        understand: '',
+        apply: 'Thực hiện được khởi tạo hàm tự định nghĩa có tham số'
+      }),
+      createEmptyUnit('Bài 28. Phạm vi của biến', {
+        know: '',
+        understand: '',
+        apply: 'Biết và sử dụng được biến địa phương và biến tổng thể của chương trình có hàm'
+      }),
+      createEmptyUnit('Bài 29. Nhận biết lỗi chương trình', {
+        know: '',
+        understand: 'Biết và phân biệt được một số loại lỗi và sửa lỗi chương trình',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 30. Kiểm thử và gỡ lỗi chương trình', {
+        know: 'Biết được một vài lỗi ngoại lệ thường gặp\nBiết được một vài phương pháp đơn giản kiểm thử chương trình.\nBiết được một vài cách gỡ lỗi đơn giản một chương trình.',
+        understand: '',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 31. Thực hành viết chương trình đơn giản', {
+        know: '',
+        understand: '',
+        apply: 'Thực hành viết chương trình đơn giản bằng ngôn ngữ Python\nThực hành được các bước gỡ rối chương trình bằng công cụ debug – thiết lập điểm dừng và chạy theo từng lệnh.'
+      }),
+      createEmptyUnit('Bài 32. Ôn tập lập trình Python', {
+        know: '',
+        understand: '',
+        apply: 'Thực hành ôn tập lập trình Python\nThực hành lập trình giải bài toán có tính liên môn'
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 6. Hướng nghiệp với tin học',
+    units: [
+      createEmptyUnit('Bài 33. Nghề thiết kế đồ họa máy tính', {
+        know: 'Biết được khái niệm, kiến thức và kĩ năng cần có của nghề thiết kế đồ họa.\nBiết các ngành học và nhu cầu nhân lực liên quan đến nghề thiết kế đồ họa.',
+        understand: '',
+        apply: 'Tự tìm kiếm và khai thác được thông tin hướng nghiệp về lĩnh vực thiết kế đồ họa, giao lưu và chia sẻ với bạn bè qua các kênh truyền thông tin số về thông tin nghề nghiệp.'
+      }),
+      createEmptyUnit('Bài 34. Nghề phát triển phần mềm', {
+        know: 'Biết các ngành học ở bậc đại học, cao đẳng liên quan đến phát triển phần mềm và cơ hội nghề nghiệp liên quan đến phát triển phần mềm.',
+        understand: 'Hiểu được khái niệm nghề phát triển phần mềm và một số kiến thức, kĩ năng cần có của người làm nghề phát triển phần mềm.',
+        apply: ''
+      }),
+    ],
+  },
+];
+
+export const grade11Data: Topic[] = [
   {
     topicName: 'Chủ đề 1: Máy tính và xã hội tri thức',
     units: [
-      createEmptyUnit('Bài 1: Thông tin và xử lí thông tin', {
-        know: 'Biết được thông tin, dữ liệu là gì.\nBiết đc xử lý thông tin là gì.',
-        understand: 'Phân biệt được thông tin và dữ liệu.',
+      createEmptyUnit('Bài 1. Hệ điều hành', {
+        know: '',
+        understand: 'Trình bày sơ lược lịch sử phát triển của các hệ điều hành thông dụng cho máy tính cá nhân (PC).\nChỉ ra được một số đặc điểm của hệ điều hành cho thiết bị di động.\nTrình bày được một cách khái quát mối quan hệ giữa phần cứng hệ điều hành và phần mềm ứng dụng cũng như vai trò của mỗi thành phần trong hoạt động chung của cả hệ thống.',
         apply: ''
       }),
-      createEmptyUnit('Bài 2: Vai trò của thiết bị thông minh và tin học đối với xã hội', {
-        know: 'Giới thiệu được các thành tựu nổi bật ở các mốc thời gian để minh họa sự phát triển của tin học.',
-        understand: 'Nêu được sự ưu việt của việc lưu trữ, xử lý truyền thông tin bằng thiết bị số.',
-        apply: 'Chuyển đổi được giữa các đơn vị lưu trữ dữ liệu.'
-      }),
-      createEmptyUnit('Bài 3: Một số kiểu dữ liệu và dữ liệu văn bản', {
-        know: 'Biết được các thao tác sử dụng máy tính đúng cách.',
+      createEmptyUnit('Bài 2. Thực hành sử dụng hệ điều hành', {
+        know: '',
         understand: '',
-        apply: 'Sử dụng được các chức năng cơ bản của điện thoại thông minh.'
+        apply: 'Sử dụng được một số chức năng cơ bản của hệ điều hành cho máy tính cá nhân.\nSử dụng được một vài tiện ích của hệ điều hành nâng cao hiệu quả của máy tính cá nhân.\nSử dụng được một vài tiện ích cơ bản của hệ điều hành trên thiết bị di động.'
       }),
-      createEmptyUnit('Bài 4: Hệ nhị phân và dữ liệu số nguyên', {
-        know: 'Nhận biết được một vài thiết bị số thông dụng khác ngoài máy tính.\nNêu được đặc trưng của Cách mạng công nghệ 4.0.',
-        understand: 'Trình bày được những đóng góp cơ bản của tin học đối với xã hội, nêu được ví dụ minh họa.\nGiải thích được các thiết bị đó cũng là những hệ thống xử lý thông tin.\nGiải thích được vai trò của những thiết bị thông minh đối với sự phát triển của xã hội và cuộc cách mạng công nghiệp lần thứ 4.',
+      createEmptyUnit('Bài 3. Phần mềm nguồn mở và phần mềm chạy trên Internet', {
+        know: 'Làm quen với phần mềm chạy trên internet.',
+        understand: 'Trình bày được một số khái niệm và so sánh phần mềm nguồn mở với phần mềm thương mại; nêu được vai trò của phần mềm nguồn mở và phần mềm thương mại đối với sự phát triển của công nghệ thông tin.',
         apply: ''
       }),
-      createEmptyUnit('Bài 5: Dữ liệu logic'),
-      createEmptyUnit('Bài 6: Dữ liệu âm thanh và hình ảnh'),
-      createEmptyUnit('Bài 7: Thực hành sử dụng thiết bị số thông dụng'),
-    ],
-  },
-  {
-    topicName: 'Chủ đề 2: Mạng máy tính và Internet',
-    units: [
-      createEmptyUnit('Bài 8: Mạng máy tính trong cuộc sống hiện đại', {
-        know: 'Nêu được những nguy cơ tác hại mà Internet có thể gây ra.\nTrình bày được sơ lược về phần mềm độc hại.',
-        understand: 'Trình bày được những thay đổi về chất lượng cuộc sống, phương thức học tập và làm việc mà mạng máy tính đem lại.\nTrình bày được cách đề phòng những tác hại đó.',
-        apply: 'Sử dụng được một số công cụ để ngăn ngừa và diệt phần mềm độc hại.'
+      createEmptyUnit('Bài 4. Bên trong máy tính', {
+        know: 'Nhận diện được một số thiết bị bên trong máy tính với chức năng và các thông số đo hiệu năng của chúng.',
+        understand: '',
+        apply: 'Nhận biết được sơ đồ của các mạch logic AND, OR, NOT và giải thích được vai trò của các mạch logic đó trong thực hiện các tính toán nhị phân.'
       }),
-      createEmptyUnit('Bài 9: An toàn trong không gian mạng', {
-        know: 'Nêu được một số dịch vụ cụ thể mà điện toán đám mây cung cấp cho người dùng.\nNêu được khái niệm Internet vạn vật.',
-        understand: 'So sánh được mạng Lan và Internet.\nNêu được ví dụ cụ thể về thay đổi trong cuộc sống mà IoT đem lại.',
-        apply: 'Phát biểu được ý kiến cá nhân về lợi ích của IoT.'
-      }),
-      createEmptyUnit('Bài 10: Thực hành khai thác tài nguyên trên Internet', {
-        know: 'Khai thác được một số nguồn học mở trên Internet.',
-        understand: 'Hiểu rõ hơn dịch vụ điện toán đám mây thông qua việc sử dụng một số dịch vụ đơn giản.',
-        apply: 'Sử dụng được một số chức năng xử lý thông tin trên máy tính cá nhân và thiết bị số.\nThực hiện được một số cách đề phòng tác hại từ Internet.\nThực hiện được một vài cách thông dụng để tự bảo vệ dữ liệu cá nhân.\nSử dụng được một số công cụ thông dụng để ngăn ngừa và diệt phần mềm độc hại.'
+      createEmptyUnit('Bài 5. Kết nối máy tính với các thiết bị số', {
+        know: '',
+        understand: 'Đọc hiểu và giải thích được một số thông số cơ bản của các thiết bị số thông dụng trong các tài liệu để kết nối chúng với máy tính.',
+        apply: 'Biết một số thông số cơ bản của thiết bị vào - ra thông dụng, cách kết nối với máy tính cũng như tùy chỉnh được một vài chức năng cơ bản để nâng cao hiệu quả và đáp ứng nhu cầu sử dụng.'
       }),
     ],
   },
   {
-    topicName: 'Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số',
+    topicName: 'Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin',
     units: [
-      createEmptyUnit('Bài 11: Ứng dụng trên môi trường số. Nghĩa vụ tôn trọng bản quyền', {
-        know: 'Nêu được một số vấn đề nảy sinh về pháp luật, đạo đức, văn hóa khi giao tiếp qua mạng trở nên phổ biến.',
-        understand: 'Nêu được ví dụ về sự vi phạm bản quyền thông tin và sản phẩm số. Qua ví dụ giải thích được sự vi phạm đã diễn ra như thế nào và có thể dẫn tới hậu quả gì.\nGiải thích được một số nội dung cơ bản của Luật Công nghệ thông tin, Nghị định, Luật An ninh mạng.\nGiải thích được một số khía cạnh pháp lí của vấn đề bản quyền, của việc sở hữu, sử dụng và trao đổi thông tin trong môi trường số. Nêu được ví dụ minh hoạ.',
-        apply: 'Nghĩa vụ tuân thủ pháp lí trong môi trường số.'
+      createEmptyUnit('Bài 6. Lưu trữ và chia sẻ tệp tin trên Internet', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng được một số công cụ trực tuyến như Google drive hay Dropbox để lưu trữ và chia sẻ tệp tin.'
+      }),
+      createEmptyUnit('Bài 7. Thực hành tìm kiếm thông tin trên Internet', {
+        know: 'Xác lập được các lựa chọn theo tiêu chí tìm kiếm để nâng cao hiệu quả tìm kiếm thông tin.',
+        understand: '',
+        apply: 'Sử dụng được máy tìm kiếm trên PC và thiết bị số thông minh bằng cách gõ từ khóa hoặc bằng tiếng nói.'
+      }),
+      createEmptyUnit('Bài 8. Thực hành nâng cao sử dụng thư điện tử và mạng xã hội', {
+        know: 'Biết đánh dấu và phân loại thư điện tử.',
+        understand: '',
+        apply: 'Khai thác được một số chức năng nâng cao của mạng xã hội.'
       }),
     ],
   },
   {
-    topicName: 'Chủ đề 4: Ứng dụng tin học',
+    topicName: 'Chủ đề 3: Đạo đức, pháp luật và văn hóa trong môi trường số',
     units: [
-        createEmptyUnit('Bài 12: Phần mềm thiết kế đồ hoạ'),
-        createEmptyUnit('Bài 13: Bổ sung các đối tượng đồ hoạ'),
-        createEmptyUnit('Bài 14: Làm việc với đối tượng đường và văn bản'),
-        createEmptyUnit('Bài 15: Hoàn thiện hình ảnh đồ hoạ'),
-    ]
+      createEmptyUnit('Bài 9. Giao tiếp an toàn trên Internet', {
+        know: 'Nêu được một số dạng lừa đảo phổ biến trên không gian số và những biện pháp phòng tránh.\nBiết giao tiếp một cách văn minh phù hợp với các quy tắc và văn hóa ứng xử trong môi trường sống.',
+        understand: '',
+        apply: ''
+      }),
+    ],
   },
   {
-    topicName: 'Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính',
+    topicName: 'Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu',
     units: [
-        createEmptyUnit('Bài 16: Ngôn ngữ lập trình bậc cao và python', {
-            know: 'Giới thiệu được sơ lược về Python – một ngôn ngữ lập trình bậc cao thông dụng.',
-            understand: 'Giải thích được vì sao chúng ta cần lập trình và cần có ngôn ngữ lập trình bậc cao.',
-            apply: 'Bắt đầu chạy được một vài chương trình tính toán đơn giản trong môi trường Python.'
-        }),
-        createEmptyUnit('Bài 17: Biến và lệnh gán', {
-            know: 'Nêu được vai trò của biến và phép gán.',
-            understand: '',
-            apply: 'Đặt tên được cho biến, sử dụng được phép gán và cách đưa ra giá trị của biến trong Python.'
-        }),
-        createEmptyUnit('Bài 18: Các lệnh vào ra đơn giản', {
-            know: 'Biết được Python dùng màu sắc để hỗ trợ người dùng.',
-            understand: 'Bước đầu nhận thấy được cách báo lỗi của Python.',
-            apply: 'Làm quen được với cửa sổ Code trong Python để soạn thảo, lưu và thực hiện chương trình.\nViết và thực hiện được một vài chương trình Python đơn giản có sử dụng biểu thức số học.\nViết được câu lệnh nhập dữ liệu là một dòng chữ.'
-        }),
-        createEmptyUnit('Bài 19: Câu lệnh điều kiện If', {
-            know: 'Nêu được ví dụ về hằng trong chương trình.',
-            understand: '',
-            apply: 'Viết được câu lệnh đơn giản để nhập dữ liệu kiểu số nguyên, số thực trong Python.\nViết được câu lệnh đưa ra kết quả trong Python.'
-        }),
-        createEmptyUnit('Bài 20: Câu lệnh lặp For', {
-            know: 'Nhận biết được chú thích trong một chương trình Python.',
-            understand: '',
-            apply: 'Viết và thực hiện được một vài chương trình Python đơn giản với dữ liệu nhập vào từ bàn phím.\nSử dụng được một vài hàm toán học do Python cung cấp.'
-        }),
-        createEmptyUnit('Bài 21: Câu lệnh lặp while', {
-            know: 'Biết được các phép so sánh và các phép tính logic tạo thành biểu thức logic thể hiện điều kiện rẽ nhánh trong chương trình.',
-            understand: '',
-            apply: 'Viết được câu lệnh rẽ nhánh trong python.'
-        }),
-        createEmptyUnit('Bài 22: Kiểu dữ liệu danh sách', {
-            know: '',
-            understand: '',
-            apply: 'Viết được chương trình đơn giản có sử dụng câu lệnh rẽ nhánh.'
-        }),
-        createEmptyUnit('Bài 23: Một số lệnh làm việc với dữ liệu danh sách', {
-            know: 'Biết được có hai loại cấu trúc lặp để mô tả thuật toán: lặp với số lần biết trước và lặp với số lần không biết trước.',
-            understand: '',
-            apply: 'Viết được câu lệnh dạng For và dạng while trong Python.'
-        }),
-        createEmptyUnit('Bài 24: Xâu kí tự', {
-            know: '',
-            understand: '',
-            apply: 'Viết được chương trình đơn giản có sử dụng câu lệnh lặp.\nViết được chương trình đơn giản có sử dụng câu lệnh rẽ nhánh kết hợp với câu lệnh lặp.'
-        }),
-        createEmptyUnit('Bài 25: Một số lệnh làm việc với xâu kí tự', {
-            know: '',
-            understand: '',
-            apply: 'Xây dựng và sử dụng được chương trình con trong Python.\nSử dụng được chương trình con xây dựng sẵn của hệ thống.'
-        }),
-        createEmptyUnit('Bài 26: Hàm trong Python', {
-            know: 'Tìm hiểu và sử dụng được hàm time có trong thư viện.',
-            understand: '',
-            apply: 'Chạy và kiểm thử được chương trình.\nRèn luyện kỹ năng viết chương trình có khai báo và gọi hàm.'
-        }),
-        createEmptyUnit('Bài 27: Tham số của hàm', {
-            know: 'Nhận biết được kiểu dữ liệu xâu.',
-            understand: '',
-            apply: 'Viết được câu lệnh Python trích xâu con từ xâu cho trước.\nSử dụng được một số phép xử lý xâu thường dùng trong Python.'
-        }),
-        createEmptyUnit('Bài 28: Phạm vi của biến', {
-            know: '',
-            understand: '',
-            apply: 'Tìm và xóa được kí tự trong xâu.\nTách được xâu con, thay thế được xâu con.\nĐếm được số lần xuất hiện kí tự cho trước trong xâu.'
-        }),
-        createEmptyUnit('Bài 29: Nhận biết lỗi chương trình', {
-            know: 'Nhận biết được sơ lược cấu trúc của kiểu dữ liệu mảng trong các ngôn ngữ lập trình bậc cao.',
-            understand: 'Mô tả được kiểu danh sách trong Python có cấu trúc giống như kiểu mảng.',
-            apply: 'Viết được câu lệnh trong Python để khởi tạo và truy cập tới các phần tử của danh sách.\nSử dụng được một số hàm xử lí danh sách thường dùng.'
-        }),
-        createEmptyUnit('Bài 30: Kiểm thử và gỡ lỗi chương trình', {
-            know: '',
-            understand: 'Làm quen và khai thác được một số hàm xử lí danh sách.',
-            apply: 'Viết được chương trình đơn giản sử dụng kiểu dữ liệu danh sách.'
-        }),
-        createEmptyUnit('Bài 31: Thực hành viết chương trình đơn giản', {
-            know: 'Biết và khắc phục được một số lỗi thường gặp khi viết chương trình.',
-            understand: '',
-            apply: 'Bước đầu thực hiện được một số truy vết đơn giản để tìm và gỡ lỗi cho chương trình Python.'
-        }),
-        createEmptyUnit('Bài 32: Ôn tập lập trình Python', {
-            know: 'Mô tả được thuật toán bằng liệt kê các bước hoặc bằng sơ đồ khối.',
-            understand: '',
-            apply: 'Viết và thực hiện được chương trình máy tính giải bài toán đơn giản.'
-        }),
-    ]
+      createEmptyUnit('Bài 10. Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí', {
+        know: '',
+        understand: '',
+        apply: 'Biết được sự cần thiết phải lưu trữ dữ liệu và khai thác thông tin từ dữ liệu lưu trữ cho các bài toán quản lý.'
+      }),
+      createEmptyUnit('Bài 11. Cơ sở dữ liệu', {
+        know: '',
+        understand: 'Hiểu được khái niệm và các thuộc tính cơ bản của cơ sở dữ liệu.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 12. Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu', {
+        know: '',
+        understand: 'Hiểu được khái niệm hệ quản trị CSDL.\nHiểu được khái niệm hệ CSDL.\nPhân biệt được CSDL tập trung và cơ sở dữ liệu phân tán.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 13. Cơ sở dữ liệu quan hệ', {
+        know: '',
+        understand: 'Hiểu được mô hình CSDL quan hệ.\nHiểu được các thuật ngữ và khái niệm liên quan: bản ghi, trường (thuộc tính), khóa, khóa chính, khóa ngoài, liên kết dữ liệu.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 14. SQL – ngôn ngữ truy vấn có cấu trúc', {
+        know: '',
+        understand: '',
+        apply: 'Hiểu được ở mức nguyên lý: CSDL và các bảng được tạo lập, được thêm mới, cập nhật và truy xuất dữ liệu qua SQL.'
+      }),
+      createEmptyUnit('Bài 15. Bảo mật và an toàn hệ cơ sở dữ liệu', {
+        know: '',
+        understand: 'Hiểu được tầm quan trọng và một số biện pháp bảo vệ hệ CSDL.',
+        apply: ''
+      }),
+    ],
   },
   {
-    topicName: 'Chủ đề 6: Hướng nghiệp với Tin học',
+    topicName: 'Chủ đề 5: Hướng nghiệp với tin học',
     units: [
-        createEmptyUnit('Bài 33: Nghề thiết kế đồ hoạ máy tính', {
-            know: 'Sơ lược về các công việc chính.\nYêu cầu chính về kiến thức và kĩ năng.',
-            understand: 'Các ngành học có liên quan ở các cấp học tiếp theo.\nNhu cầu nhân lực hiện tại và tương lai.',
-            apply: ''
-        }),
-        createEmptyUnit('Bài 34: Nghề phát triển phần mềm', {
-            know: 'Tìm kiếm và khai thác được thông tin khái quát về nghề thiết kế và lập trình web, thiết kế và lập trình trò chơi, phát triển ứng dụng trên thiết bị di động và các ngành nghề khác.',
-            understand: 'Trình bày, giới thiệu về một vài nghề trong nhóm thiết kế và lập trình.',
-            apply: ''
-        }),
-    ]
+      createEmptyUnit('Bài 16. Công việc quản trị cơ sở dữ liệu', {
+        know: '',
+        understand: '',
+        apply: 'Hiểu được các công việc cần thiết cần thực hiện cùng các kiến thức và kĩ năng cần thiết để quản trị CSDL, các ngành học có liên quan và nhu cầu xã hội đối với công việc quản trị CSDL.\nCó thể tìm kiếm, khai thác và trao đổi thông tin hướng nghiệp liên quan đến công việc quản trị CSDL.'
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 6: Kĩ thuật lập trình',
+    units: [
+      createEmptyUnit('Bài 17. Dữ liệu mảng một chiều và hai chiều', {
+        know: '',
+        understand: '',
+        apply: 'Biết cách thiết lập và làm việc với cấu trúc mảng 1 chiều và 2 chiều'
+      }),
+      createEmptyUnit('Bài 18: Thực hành mảng một chiều và hai chiều', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng được mảng 1 chiều và 2 chiều trong lập trình.\nSử dụng được kiểu dữ liệu list trong một vài bài toán cụ thể.'
+      }),
+      createEmptyUnit('Bài 19: Bài toán tìm kiếm', {
+        know: 'Biết được ý nghĩa của bài toán tìm kiếm trên thực tế.',
+        understand: '',
+        apply: 'Biết và thực hiện được chương trình tìm kiếm tuần tự và tìm kiếm nhị phân.'
+      }),
+      createEmptyUnit('Bài 20: Thực hành bài toán tìm kiếm', {
+        know: 'Biết được cách đọc dữ liệu từ tệp dữ liệu trong máy tính.',
+        understand: '',
+        apply: 'Áp dụng được thuật toán tìm kiếm trong một vài bài toán cụ thể.'
+      }),
+      createEmptyUnit('Bài 21: Các thuật toán sắp xếp đơn giản', {
+        know: '',
+        understand: '',
+        apply: 'Biết và thực hiện được một số thuật toán sắp xếp đơn giản.'
+      }),
+      createEmptyUnit('Bài 22: Thực hành bài toán sắp xếp', {
+        know: '',
+        understand: '',
+        apply: 'Áp dụng được thuật toán sắp xếp trong vài bài toán đơn giản.'
+      }),
+      createEmptyUnit('Bài 23: Kiểm thử và đánh giá chương trình', {
+        know: 'Biết được vai trò của kiểm thử làm tăng tốc độ tin cậy của chương trình nhưng chưa chứng minh được tính đúng của chương trình.\nBiết được các tiêu chí đánh giá hiệu quả và tính đúng của chương trình.',
+        understand: '',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 24: Đánh giá độ phức tạp thời gian thuật toán', {
+        know: 'Nhận biết được phép toán tích cực trong chương trình.',
+        understand: 'Biết cách phân tích độ phức tạp thời gian của thuật toán.',
+        apply: 'Biết và thực hiện được tính toán độ phức tạp thời gian của một số thuật toán đã biết.'
+      }),
+      createEmptyUnit('Bài 25: Thực hành xác định độ phức tạp thời gian thuật toán', {
+        know: '',
+        understand: '',
+        apply: 'Thực hành xác định độ phức tập (O- lớn) của hàm thời gian.'
+      }),
+      createEmptyUnit('Bài 26: Phương pháp làm mịn dần trong thiết kế chương trình', {
+        know: '',
+        understand: 'Biết và giải thích được phương pháp làm mịn dần trong lập trình.',
+        apply: 'Vận dụng được phương pháp làm mịn dần để thiết kế chương trình.'
+      }),
+      createEmptyUnit('Bài 27: Thực hành thiết kế chương trình theo phương pháp làm mịn dần', {
+        know: '',
+        understand: '',
+        apply: 'Thực hành thiết kế chương trình theo phương pháp làm mịn dần.'
+      }),
+      createEmptyUnit('Bài 28: Thiết kế chương trình theo mô đun', {
+        know: 'Nhận biết được lợi ích của phương pháp thiết kế chương trình theo mô đun.',
+        understand: '',
+        apply: 'Biết và vận dụng được cách thiết kế chương trình theo mô đun cho một số bài toán cụ thể.'
+      }),
+      createEmptyUnit('Bài 29: Thực hành thiết kế chương trình theo mô đun', {
+        know: '',
+        understand: '',
+        apply: 'Thực hành thiết kế một số chương trình hoàn chỉnh theo mô đun.'
+      }),
+      createEmptyUnit('Bài 30: Thiết lập thư viện cho chương trình', {
+        know: '',
+        understand: 'Trình bày được cấu trúc danh sách liên kết',
+        apply: 'Tạo được một thư viện nhỏ của người lập trình.'
+      }),
+      createEmptyUnit('Bài 31: Thực hành thiết lập thư viện chương trình', {
+        know: '',
+        understand: '',
+        apply: 'Viết được chương trình vận dụng kiến thức tích hợp liên môn để giải quyết vấn đề'
+      }),
+    ],
   },
 ];
 
-const grade11Data: Topic[] = [
-    {
-        topicName: "Chủ đề 1: Máy tính và xã hội tri thức",
-        units: [
-            createEmptyUnit("Bài 1: Hệ điều hành", {
-                know: 'Trình bày được một cách khái quát mối quan hệ giữa phần cứng, hệ điều hành và phần mềm ứng dụng. Trình bày được vai trò riêng của mỗi thành phần trong hoạt động chung của cả hệ thống.\nTrình bày được sơ lược lịch sử phát triển, vai trò và chức năng cơ bản của hai hệ điều hành thông dụng cho PC: Hệ điều hành phần mềm thương mại và hệ điều hành phần mềm nguồn mở.',
-                understand: '',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 2: Thực hành sử dụng hệ điều hành", {
-                know: 'Trình bày được một cách khái quát mối quan hệ giữa phần cứng, hệ điều hành và phần mềm ứng dụng.\nTrình bày được vài nét chính về một hệ điều hành thông dụng cho thiết bị di động và sử dụng được một số tiện ích cơ bản của hệ điều hành đó.',
-                understand: '',
-                apply: 'Sử dụng được một số tiện ích có sẵn của hệ điều hành để nâng cao hiệu suất sử dụng máy tính.\nKết nối được các bộ phận thân máy, bàn phím, chuột, màn hình của máy tính với nhau.\nKết nối được PC với các thiết bị số thông dụng như máy in, điện thoại di động, máy ảnh số....\nTùy chỉnh được một vài chức năng cơ bản của máy tính và các thiết bị vào – ra thông dụng để phù hợp với nhu cầu sử dụng và đạt hiệu quả tốt hơn.'
-            }),
-            createEmptyUnit("Bài 3: Phần mềm nguồn mở và phần mềm chạy trên Internet", {
-                know: 'Nêu được vai trò của phần mềm mã nguồn mở và phần mềm thương mại đối với sự phát triển của ICT.\nNêu được tên một số phần mềm soạn thảo văn bản, phần mềm bảng tính và phần mềm trình chiếu nguồn mở, chẳng hạn Writer, Calc và Impress trong bộ OpenOffice.',
-                understand: 'Trình bày được một số khái niệm có liên quan tới phần mềm nguồn mở: bản quyền phần mềm, giấy phép công cộng, phần mềm miễn phí. So sánh được phần mềm nguồn mở với phần mềm thương mại (nguồn đóng).',
-                apply: 'Biết cách khai thác các mặt mạnh của phần mềm khai thác trực tuyến, sử dụng các phần mềm này trong học tập và công việc.'
-            }),
-            createEmptyUnit("Bài 4: Bên trong máy tính", {
-                know: 'Nhận diện được hình dạng, mô tả được chức năng của các bộ phận chính bên trong thân máy tính như CPU, RAM và các thiết bị lưu trữ. Nêu được tên và giải thích được đơn vị đo hiệu năng của chúng như GHz, GB,...',
-                understand: 'Nhận biết được sơ đồ của các mạch logic AND, OR, NOT, giải thích được vai trò của các mạch logic đó trong thực hiện các tính toán nhị phân.',
-                apply: 'Tuỳ chỉnh được một vài chức năng cơ bản của máy tính và các thiết bị vào – ra thông dụng để phù hợp với nhu cầu sử dụng và đạt hiệu quả tốt hơn.'
-            }),
-            createEmptyUnit("Bài 5: Kết nối máy tính với các thiết bị số", {
-                know: '',
-                understand: 'Đọc hiểu và giải thích được một số thông số cơ bản như: kích thước màn hình, CPU, RAM, dung lượng lưu trữ, độ phân giải camera,... của các thiết bị số thông dụng.',
-                apply: 'Đọc hiểu được một số điểm chính trong tài liệu hướng dẫn về thiết bị số thông dụng. Thực hiện được một số những chỉ dẫn trong tài liệu đó.\nBiết được cách kết nối các bộ phận thân máy, bàn phím, chuột, màn hình của máy tín với nhau.'
-            }),
-        ]
-    },
-    {
-        topicName: "Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
-        units: [
-            createEmptyUnit("Bài 6: Lưu trữ và chia sẻ tệp tin trên internet", {
-                know: 'Biết được ưu, nhược điểm cơ bản của việc lưu trữ trực tuyến.',
-                understand: '',
-                apply: 'Sử dụng được một số công cụ trực tuyến như: Google drive, OneDrive, Dropbox... để lưu trữ và chia sẽ tập tin.'
-            }),
-            createEmptyUnit("Bài 7: Thực hành tìm kiếm thông tin trên Internet", {
-                know: '',
-                understand: '',
-                apply: 'Xác định được các lưu chọn theo tiêu chí tìm kiếm để nâng cao hiệu quả tìm kiếm thông tin.\nThực hành tìm kiếm thông tin bằng cách nhập từ khóa hoặc giọng nói với Google.'
-            }),
-            createEmptyUnit("Bài 8: Thực hành nâng cao sử dụng thư điện tử và mạng xã hội", {
-                know: '',
-                understand: '',
-                apply: 'Sử dụng một số chức năng nâng cao và quyền riêng tư trên mạng xã hội.\nThực hành các chức năng nâng cao trên mạng xã hội Facebook.'
-            }),
-        ]
-    },
-    {
-        topicName: "Chủ đề 3: Đạo đức, pháp luật và văn hóa trong môi trường số",
-        units: [
-            createEmptyUnit("Bài 9: Giao tiếp an toàn trên internet", {
-                know: 'Nêu được một số dạng lừa đảo phổ biến trên mạng và những biện pháp phòng tránh.',
-                understand: '',
-                apply: 'Giao tiếp được trên mạng qua email, chat, mạng xã hội,... và trong môi trường số một cách văn minh, phù hợp với các quy tắc và văn hoá ứng xử.'
-            }),
-        ]
-    },
-    {
-        topicName: "Chủ đề 4: Giới thiệu các hệ cơ sở dữ liệu",
-        units: [
-            createEmptyUnit("Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí", {
-                know: 'Nhận biết được nhu cầu lưu trữ và khai thác thông tin cho bài toán quản lý.',
-                understand: 'Nêu được những khái niệm cơ bản của hệ Cơ sở dữ liệu. Giải thích được các khái niệm đó qua ví dụ minh họa.',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 11: Cơ sở dữ liệu", {
-                know: 'Biết được các phần mềm quản trị CSDL có cơ chế kiểm soát các cập nhật dữ liệu để đảm bảo rằng buộc khóa.',
-                understand: 'Diễn đạt được khái niệm quan hệ (bảng) và khóa của một quan hệ. Giải thích được các khái niệm đó qua ví dụ minh họa.\nGiải thích được ràng buộc khóa là gì.',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 12: Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu", {
-                know: 'Biết được các phần mềm quản trị CSDL có cơ chế kiểm soát các cập nhật dữ liệu để đảm bảo ràng buộc khóa ngoài.',
-                understand: 'Diễn đạt được khái niệm khóa ngoài của một bảng và mối liên kết giữa các bảng. Giải thích được các khái niệm đó qua ví dụ minh họa.\nGiải thích ràng buộc khóa ngoài là gì.',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 13: Cơ sở dữ liệu quan hệ", {
-                know: '',
-                understand: 'Diễn đạt được khái niệm biểu mẫu trong các CSDL và ứng dụng CSDL.\nGiải thích được những ưu điểm khi người dùng xem và cập nhật dữ liệu cho CSDL thông qua biểu mẫu.',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 14: SQL - Ngôn ngữ truy vấn có cấu trúc", {
-                know: '',
-                understand: 'Diễn đạt được khái niệm truy vẫn CSDL.\nGiải thích được cấu trúc cơ bản SELECT...FROM...WHERE... của câu lệnh SQL.',
-                apply: 'Nêu được một vài ví dụ minh họa việc dùng truy vẫn để tổng hợp, tìm kiếm dữ liệu trên một bảng.'
-            }),
-            createEmptyUnit("Bài 15: Bảo mật và an toàn hệ cơ sở dữ liệu", {
-                know: 'Nêu được tầm quan trọng của an toàn và bảo mật hệ CSDL.\nNên được một số biện pháp bảo vệ sự an toàn và bảo mật hệ CSDL.',
-                understand: '',
-                apply: ''
-            }),
-        ]
-    },
-    {
-        topicName: "Chủ đề 5: Hướng nghiệp với tin học",
-        units: [
-            createEmptyUnit("Bài 16: Công việc quản trị cơ sở dữ liệu", {
-                know: 'Biết được một số thông tin cơ bản về nghề quản trị CSDL: các công việc chính; yêu cầi về kiến thức, kĩ nàng; các ngành học có liên quan ở các bậc học tiếp theo; nhu cầi nhân lực hiện tại và tương lai.',
-                understand: '',
-                apply: 'Tự tim kiếm và khai thác được thông tin hướng nghiệp (qua các chương trình đào tạo, thông báo tuyền dụng nhân lực,...) về một vài ngành nghê liên quan khác trong lĩnh vực tin học.\nGiao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đồi ý kiến về những thông tin trên.'
-            }),
-        ]
-    },
-    {
-        topicName: "Tin học 11 Định hướng Khoa học máy tính - Chủ đề 6: Kĩ thuật lập trình",
-        units: [
-            createEmptyUnit("Bài 17: Dữ liệu mảng một chiều và hai chiều"),
-            createEmptyUnit("Bài 18: Thực hành dữ liệu mảng một chiều và hai chiều"),
-            createEmptyUnit("Bài 19: Bài toán tìm kiếm"),
-            createEmptyUnit("Bài 20: Thực hành bài toán tìm kiếm"),
-            createEmptyUnit("Bài 21: Các thuật toán sắp xếp đơn giản"),
-            createEmptyUnit("Bài 22: Thực hành bài toán sắp xếp"),
-            createEmptyUnit("Bài 23: Kiểm thử và đánh giá chương trình"),
-            createEmptyUnit("Bài 24: Đánh giá độ phức tạp thời gian thuật toán"),
-            createEmptyUnit("Bài 25: Thực hành xác định độ phức tạp thời gian thuật toán"),
-            createEmptyUnit("Bài 26: Phương pháp làm mịn dần trong thiết kế chương trình"),
-            createEmptyUnit("Bài 27: Thực hành thiết kế chương trình theo phương pháp làm mịn dần"),
-            createEmptyUnit("Bài 28: Thiết kế chương trình theo mô đun"),
-            createEmptyUnit("Bài 29: Thực hành thiết kế chương trình theo mô đun"),
-            createEmptyUnit("Bài 30: Thiết lập thư viện cho chương trình"),
-            createEmptyUnit("Bài 31: Thực hành thiết lập thư viện chương trình"),
-        ]
-    }
-];
-
-const grade12Data: Topic[] = [
-    {
-        topicName: "Chủ đề 1: Máy tính và xã hội tri thức",
-        units: [
-            createEmptyUnit("Bài 1: Làm quen với Trí tuệ nhân tạo", {
-                know: 'Biết được một số lĩnh vực nghiên cứu của AI.',
-                understand: 'Giải thích được sơ lược về KN trí tuệ nhân tạo.\nNêu được ví dụ để thấy một hệ thống AI có tri thức, có khả năng suy luận và khả năng học.',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 2: Trí tuệ nhân tạo trong khoa học và đời sống", {
-                know: '',
-                understand: '',
-                apply: 'Kết nối được máy tính với ti vi thông minh qua kết nối không dây.\nThực hiện truyền các tệp âm thanh, hình ảnh và video giữa máy tính và ti vi thông minh phù hợp với nhu cầu sử dụng và đạt hiệu quả tốt.'
-            }),
-        ]
-    },
-    {
-        topicName: "Chủ đề 2: Mạng máy tính và internet",
-        units: [
-            createEmptyUnit("Bài 3: Một số thiết bị mạng thông dụng", {
-                know: 'Nêu được chức năng chính của một số thiết bị mạng thông dụng: Access point, Switch.',
-                understand: '',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 4: Giao thức mạng", {
-                know: 'Mô tả sơ lược được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng.',
-                understand: '',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 5: Thực hành chia sẻ tài nguyên trên mạng", {
-                know: '',
-                understand: '',
-                apply: 'Kết nối được máy tính với các thiết bị: Access Point, Switch.\nKết nối được các thiết bị di động vào mạng máy tính.\nSử dụng được các chức năng mạng của hệ điều hành để chia sẻ tài nguyên.'
-            }),
-        ]
-    },
-    {
-        topicName: "Chủ đề 3: Đạo đức, pháp luật và văn hóa trong môi trường số",
-        units: [
-            createEmptyUnit("Bài 6: Giao tiếp và ứng xử trong không gian mạng", {
-                know: '',
-                understand: 'Phân tích được ưu và nhược điểm về giao tiếp trong thế giới ảo qua các ví dụ cụ thể.\nPhân tích được tính nhân văn trong ứng xử ở một số tình huống tham gia thế giới ảo.',
-                apply: ''
-            }),
-        ]
-    },
-    {
-        topicName: "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
-        units: [
-             createEmptyUnit("Bài 7: HTML và cấu trúc trang web", {
-                know: 'Chỉ ra được một số chức năng cơ bản của phần mềm tạo website.\nNhận biết được các thành phần của giao diện phần mềm tạo website Mobirise.',
-                understand: '',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 8: Định dạng văn bản", {
-                know: 'Nhận diện được cấu trúc cơ bản của một website.',
-                understand: '',
-                apply: 'Bước đầu sử dụng được một số chức năng chính của phần mềm tạo website.'
-            }),
-            createEmptyUnit("Bài 9: Tạo danh sách, bảng", {
-                know: 'Nêu được ý nghĩa và cách sử dụng thanh điều hướng trong website.',
-                understand: '',
-                apply: 'Tạo được thanh điều hướng cho trang web.'
-            }),
-            createEmptyUnit("Bài 10: Tạo liên kết", {
-                know: '',
-                understand: '',
-                apply: 'Tạo được nội dung văn bản cho trang web: nội dung viết bài, chân trang.'
-            }),
-            createEmptyUnit("Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", {
-                know: '',
-                understand: '',
-                apply: 'Tạo được các nội dung dạng hình ảnh trên trang web: ảnh đại diện, video, thư viện ảnh dưới dạng thanh trượt và bộ sưu tập.'
-            }),
-            createEmptyUnit("Bài 12: Tạo biểu mẫu", {
-                know: '',
-                understand: '',
-                apply: 'Tạo được biểu mẫu cho trang web.\nXuất bản được website dưới dạng các tệp tin HTML, tải website lên trên Internet.'
-            }),
-            createEmptyUnit("Bài 13: Khái niệm, vai trò của CSS"),
-            createEmptyUnit("Bài 14: Định dạng văn bản bằng CSS"),
-            createEmptyUnit("Bài 15: Tạo màu cho chữ và nền"),
-            createEmptyUnit("Bài 16: Định dạng khung"),
-            createEmptyUnit("Bài 17: Các mức ưu tiên của bộ chọn"),
-            createEmptyUnit("Bài 18: Thực hành tổng hợp thiết kế trang web")
-        ]
-    },
-    {
-        topicName: "Chủ đề 5: Hướng nghiệp với tin học",
-        units: [
-            createEmptyUnit("Bài 19: Dịch vụ sửa chữa và bảo trì máy tính", {
-                know: '',
-                understand: 'Trình bày được thông tin hướng nghiệp nhóm nghề dịch vụ và quản trị: sửa chữa và bảo trì máy tính, quản trị mạng, quản trị và bảo trì hệ thống, bảo mật hệ thống thông tin.',
-                apply: 'Tự tìm kiếm và khai thác được thông tin hướng nghiệp về một số nghề trong nhóm nghề dịch vụ và quản trị ngành Công nghệ thông tin.'
-            }),
-            createEmptyUnit("Bài 20: Nhóm nghề quản trị thuộc ngành Công nghệ thông tin", {
-                know: 'Nêu được tên một số nghề trong ngành Công nghệ phần mềm hoặc trong chuyển đổi số.\nNêu được tên một số nghề ứng dụng công nghệ thông tin trong ngành Truyền thông đa phương tiện hoặc các lĩnh vực khác.',
-                understand: 'Giải thích được vai trò và công việc của những nghề này.',
-                apply: ''
-            }),
-            createEmptyUnit("Bài 21: Hội thảo hướng nghiệp", {
-                know: '',
-                understand: '',
-                apply: 'Tìm hiểu và trình bày được thông tin tuyển sinh và hướng nghiệp một số ngành đào tạo thuộc lĩnh vực đào tạo Máy tính và Công nghệ thông tin.\nTìm hiểu và trình bày được vai trò và công việc của chuyên viên công nghệ thông tin trong một số ngành nghề có nhiều ứng dụng CNTT.\nGiao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi ý kiến về những thông tin trên.'
-            }),
-        ]
-    },
-    {
-        topicName: "Tin học 12 Định hướng Khoa học máy tính - Chủ đề 6: Mạng máy tính và internet",
-        units: [
-            createEmptyUnit("Bài 22: Tìm hiểu thiết bị mạng"),
-            createEmptyUnit("Bài 23: Đường truyền mạng và ứng dụng"),
-            createEmptyUnit("Bài 24: Sơ bộ về thiết kế mạng")
-        ]
-    },
-    {
-        topicName: "Chủ đề 7: Giải quyết vấn đề với sự trợ giúp của máy tính",
-        units: [
-            createEmptyUnit("Bài 25: Làm quen với Học máy"),
-            createEmptyUnit("Bài 26: Làm quen với Khoa học dữ liệu"),
-            createEmptyUnit("Bài 27: Máy tính và Khoa học dữ liệu"),
-            createEmptyUnit("Bài 28: Thực hành trải nghiệm trích rút thông tin và tri thức"),
-            createEmptyUnit("Bài 29: Mô phỏng trong giải quyết vấn đề"),
-            createEmptyUnit("Bài 30: Ứng dụng mô phỏng trong giáo dục")
-        ]
-    }
+export const grade12Data: Topic[] = [
+  {
+    topicName: 'Chủ đề 1. Máy tính và xã hội tri thức',
+    units: [
+      createEmptyUnit('Bài 1. Làm quen với Trí tuệ nhân tạo', {
+        know: '',
+        understand: '',
+        apply: 'Giải thích được sơ lược về khái niệm Trí tuệ nhân tạo.\nNêu được ví dụ minh hoạ cho một số ứng dụng điển hình của Trí tuệ nhân tạo.'
+      }),
+      createEmptyUnit('Bài 2. Trí tuệ nhân tạo trong khoa học và đời sống', {
+        know: '',
+        understand: '',
+        apply: 'Chỉ ra được một số lĩnh vực của khoa học công nghệ và đời sống đã và đang phát triển mạnh mẽ dựa trên những thành tựu to lớn của Trí tuệ nhân tạo.\nNêu được ví dụ để thấy một hệ thống Trí tuệ nhân tạo có tri thức, có khả năng suy luận và khả năng học,…\nNêu được cảnh báo về sự phát triển của Trí tuệ nhân tạo trong tương lai.'
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 2. Mạng máy tính và Internet',
+    units: [
+      createEmptyUnit('Bài 3. Một số thiết bị mạng thông dụng', {
+        know: 'Nêu được chức năng chính của một số thiết bị mạng thông dụng.\nBiết cách kết nối máy tính, thiết bị di động vào mạng máy tính.',
+        understand: '',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 4. Giao thức mạng', {
+        know: '',
+        understand: 'Hiểu và mô tả sơ lược được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 5. Thực hành chia sẻ tài nguyên trên mạng', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng được các chức năng mạng của hệ điều hành chia sẻ tài nguyên.'
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 3. Đạo đức, pháp luật và văn hoá trong môi trường số',
+    units: [
+      createEmptyUnit('Bài 6. Giao tiếp và ứng xử trong không gian mạng', {
+        know: '',
+        understand: 'Phân tích được ưu và nhược điểm về giao tiếp trong không gian mạng qua các ví dụ cụ thể.\nPhân tích được tính nhân văn trong ứng xử ở một số tình huống tham gia không gian mạng.',
+        apply: ''
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 4. Giải quyết vấn đề với sự trợ giúp của máy tính',
+    units: [
+      createEmptyUnit('Bài 7. HTML và cấu trúc trang web', {
+        know: '',
+        understand: 'Hiểu và giải thích được cấu trúc của một trang web dưới dạng HTML.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 8. Định dạng văn bản', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng được thẻ HTML để định dạng văn bản, phông chữ.'
+      }),
+      createEmptyUnit('Bài 9. Tạo danh sách, bảng', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng thẻ HTML tạo được danh sách, bảng.'
+      }),
+      createEmptyUnit('Bài 10. Tạo liên kết', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng thẻ HTML tạo được các loại liên kết.'
+      }),
+      createEmptyUnit('Bài 11. Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng thẻ HTML chèn được các tệp tin đa phương tiện vào trang web và điều chỉnh kích thước cho phù hợp.'
+      }),
+      createEmptyUnit('Bài 12. Tạo biểu mẫu', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng thẻ HTML tạo được biểu mẫu.'
+      }),
+      createEmptyUnit('Bài 13. Khái niệm, vai trò của CSS', {
+        know: '',
+        understand: 'Hiểu được vai trò và ý nghĩa của mẫu định dạng CSS (Cascading Style Sheets) trong việc trình bày trang web.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 14. Định dạng văn bản bằng CSS', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng được CSS để định dạng văn bản, phông chữ.'
+      }),
+      createEmptyUnit('Bài 15. Tạo màu cho chữ và nền', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng được CSS màu để thiết lập màu cho chữ và nền.'
+      }),
+      createEmptyUnit('Bài 16. Định dạng khung', {
+        know: '',
+        understand: '',
+        apply: 'Sử dụng được CSS để định dạng khung văn bản, kích thước khung, kiểu đường viền,…\nBiết sử dụng CSS cho các bộ chọn khác nhau (id, class,…).'
+      }),
+      createEmptyUnit('Bài 17. Các mức ưu tiên của bộ chọn', {
+        know: 'Biết cách dùng CSS cho các kiểu bộ chọn khác nhau (id, class, pseudo-class, pseudo-element).',
+        understand: '',
+        apply: 'Biết cách sử dụng CSS thực hiện các mẫu định dạng theo thứ tự ưu tiên của mình.'
+      }),
+      createEmptyUnit('Bài 18. Thực hành tổng hợp thiết kế trang web', {
+        know: '',
+        understand: '',
+        apply: 'Tạo được trang web bằng HTML và định dạng bằng CSS.'
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 5. Hướng nghiệp với tin học',
+    units: [
+      createEmptyUnit('Bài 19. Dịch vụ sửa chữa và bảo trì máy tính', {
+        know: '',
+        understand: 'Trình bày được thông tin hướng nghiệp của nghề sửa chữa và bảo trì máy tính.',
+        apply: 'Tự tìm kiếm và khai thác được thông tin hướng nghiệp về một vài ngành nghề khác trong nhóm nghề dịch vụ trong ngành Công nghệ thông tin.'
+      }),
+      createEmptyUnit('Bài 20. Nhóm nghề quản trị thuộc ngành Công nghệ thông tin', {
+        know: '',
+        understand: 'Trình bày được thông tin hướng nghiệp của nhóm nghề quản trị trong ngành Công nghệ thông tin.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 21. Hội thảo hướng nghiệp', {
+        know: '',
+        understand: '',
+        apply: 'Nêu được tên một số ngành nghề và lĩnh vực có sử dụng nhân lực công nghệ thông tin, đồng thời giải thích được vai trò và công việc của chuyên viên công nghệ thông tin trong một số ngành nghề.\nTìm hiểu được thông tin ngành đào tạo của một số cơ sở đào tạo Công nghệ thông tin.\nGiao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi ý kiến về những thông tin trên.'
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 6. Mạng máy tính và Internet',
+    units: [
+      createEmptyUnit('Bài 22. Tìm hiểu thiết bị mạng', {
+        know: 'Nhận biết được các thiết bị mạng.',
+        understand: 'Phân biệt được chức năng, vai trò của server trong mạng, chức năng của các thiết bị mạng phục vụ cho thiết kế mạng.',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 23. Đường truyền mạng và ứng dụng', {
+        know: 'Biết được một số đường truyền mạng thông dụng và ứng dụng.',
+        understand: '',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 24. Sơ bộ về thiết kế mạng', {
+        know: 'Nắm được sơ bộ công việc thiết kế mạng cho một tổ chức nhỏ.',
+        understand: '',
+        apply: ''
+      }),
+    ],
+  },
+  {
+    topicName: 'Chủ đề 7. Giải quyết vấn đề với sự trợ giúp của máy tính',
+    units: [
+      createEmptyUnit('Bài 25. Làm quen với Học máy', {
+        know: '',
+        understand: 'Giải thích được sơ lược về khái niệm Học máy.',
+        apply: 'Nêu được vai trò của Học máy trong những công việc như lọc rác, chuẩn đoán bệnh, phân tích thị trường, nhận dạng tiếng nói và chữ viết, dịch tự động,…'
+      }),
+      createEmptyUnit('Bài 26. Làm quen với Khoa học dữ liệu', {
+        know: 'Nêu được sơ lược về khái niệm, mục tiêu của Khoa học dữ liệu.\nNêu được một số thành tựu của Khoa học dữ liệu và ví dụ minh hoạ.',
+        understand: '',
+        apply: ''
+      }),
+      createEmptyUnit('Bài 27. Máy tính và Khoa học dữ liệu', {
+        know: '',
+        understand: '',
+        apply: 'Biết được vai trò của máy tính đối với sự phát triển của Khoa học dữ liệu cùng tính ưu việt trong việc sử dụng máy tính và thuật toán hiệu quả để xử lí dữ liệu có kích thước lớn.'
+      }),
+      createEmptyUnit('Bài 28. Thực hành trải nghiệm trích rút thông tin và tri thức', {
+        know: 'Nêu được trải nghiệm của bản thân trong việc trích rút thông tin và tri thức hữu ích từ dữ liệu đã có.',
+        understand: '',
+        apply: 'Sử dụng bảng tính điện tử để thực hành một số bước xử lí và phân tích dữ liệu đơn giản.'
+      }),
+      createEmptyUnit('Bài 29. Mô phỏng trong giải quyết vấn đề', {
+        know: 'Làm quen với khái niệm và những lợi ích của mô phỏng.',
+        understand: '',
+        apply: 'Giới thiệu một số lĩnh vực trong đời sống có sử dụng kĩ thuật mô phỏng cũng như một số vấn đề thực tế có thể cần dùng kĩ thuật mô phỏng để giải quyết vấn đề.'
+      }),
+      createEmptyUnit('Bài 30. Ứng dụng mô phỏng trong giáo dục', {
+        know: '',
+        understand: '',
+        apply: 'Giới thiệu một số lĩnh vực trong giáo dục có sử dụng kĩ thuật mô phỏng cũng như một số vấn đề thực tế có thể cần dùng kĩ thuật mô phỏng để giải quyết vấn đề.'
+      }),
+    ],
+  },
 ];
 
 
-export const allGradesData: { [key: string]: Topic[] } = {
+export const allGradesData: Record<string, Topic[]> = {
     '10': grade10Data,
     '11': grade11Data,
     '12': grade12Data,
