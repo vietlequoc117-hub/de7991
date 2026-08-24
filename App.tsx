@@ -708,11 +708,17 @@ ${chuDe1Instruction}
 **YÊU CẦU VỀ DẠNG THỨC VÀ MỨC ĐỘ NHẬN THỨC (Theo chuẩn định dạng đề thi mới 2026):**
 1. Dạng thức 1 (Câu hỏi trắc nghiệm nhiều lựa chọn - MCQ):
    - Mỗi câu có 4 phương án A, B, C, D, chỉ có 1 phương án đúng.
-   - Tránh lặp từ ở các phương án, các phương án phải đồng nhất về ngữ pháp. Không dùng "Tất cả đều đúng/sai".
+   - Kỹ Thuật Xây Dựng Câu Hỏi (Trắc Nghiệm 4 Lựa Chọn): Phải đảm bảo quy chuẩn nghiêm ngặt về tính đồng nhất ngữ pháp, độ dài số từ tương đồng, và từ liên kết dẫn dắt.
+     + Độ Dài Tương Đồng: Số từ của 4 đáp án A, B, C, D phải xấp xỉ nhau (chênh lệch không quá 2-3 từ). Tránh trường hợp đáp án đúng quá dài và chi tiết so với các phương án nhiễu.
+     + Song Hành Ngữ Pháp: Tất cả các phương án phải bắt đầu cùng loại từ (cùng là động từ hành vi: Xây dựng..., Tư vấn..., Thiết lập..., Nghiên cứu... hoặc cùng là danh từ).
+     + Cấu Trúc Câu Dẫn Chuẩn: Phần dẫn gồm đầy đủ Chủ ngữ + Vị ngữ. Dùng cụm từ neo như "trong hệ thống nào sau đây?", "công việc chính nào sau đây?" để liên kết trực tiếp tới các đáp án. Không dùng "Tất cả đều đúng/sai".
 2. Dạng thức 2 (Câu hỏi trắc nghiệm Đúng/Sai):
-   - Phần dẫn: Đưa ra một tình huống thực tiễn hoặc giả định ngắn gọn (dưới 10 dòng). Hạn chế thông tin nhiễu/ẩn.
-   - Phần hỏi: Gồm 4 ý a), b), c), d). Mỗi ý là một phát biểu để học sinh chọn Đúng hoặc Sai. Các lệnh hỏi phải đơn trị.
-   - Trong 4 ý của một câu, phải phân bố đủ 3 mức độ nhận thức (Biết, Hiểu, Vận dụng), ví dụ: (2 Biết, 1 Hiểu, 1 Vận dụng) hoặc (1 Biết, 2 Hiểu, 1 Vận dụng) hoặc (1 Biết, 1 Hiểu, 2 Vận dụng).
+   - Kỹ Thuật Tạo Câu Hỏi Trắc Nghiệm Đúng/Sai Từ Ngữ Cảnh: Câu hỏi gồm 1 Đoạn văn Ngữ cảnh thực tế (3-5 câu mô tả tình huống kỹ thuật/đời sống) và 4 Lệnh hỏi độc lập a, b, c, d. Kỹ thuật cốt lõi là sử dụng "Từ liên kết" (Anchor words) gắn chặt lệnh hỏi với bối cảnh và nâng dần cấp độ tư duy từ Biết -> Hiểu -> Vận dụng.
+   - Phần dẫn (Ngữ cảnh): Đưa ra một tình huống thực tiễn hoặc giả định, ví dụ mô tả một hệ thống hay một dự án thực tế. Câu cuối của đoạn dẫn thường là "Sau khi xem xét, một số nhận định sau được đưa ra:" hoặc tương tự. Hạn chế thông tin nhiễu/ẩn.
+   - Kỹ thuật triển khai 4 Ý Lệnh hỏi: Gồm 4 ý a, b, c, d phân bố đủ 3 mức độ nhận thức (1 Biết, 1 Hiểu, 2 Vận dụng). Mỗi ý là một phát biểu để học sinh chọn Đúng hoặc Sai, phải là lệnh đơn trị.
+     + Ý mức Biết: Sử dụng "Từ liên kết" trực tiếp với khái niệm trong ngữ cảnh -> Kiểm tra định nghĩa, phân loại cơ bản.
+     + Ý mức Hiểu: Sử dụng "Từ liên kết" với thông số, đặc điểm trong ngữ cảnh -> Kiểm tra hiểu biết về tính năng, cách thức hoạt động.
+     + Ý mức Vận dụng: Sử dụng "Từ liên kết" kết hợp với tình huống phát sinh hoặc yêu cầu giải quyết vấn đề mới dựa trên ngữ cảnh đó -> Đưa ra giải pháp đúng/sai.
 3. Mức độ nhận thức:
    - Mức Biết: Nhận dạng, tái hiện tri thức (Ví dụ: "Phát biểu nào sau đây nêu đúng...").
    - Mức Hiểu: Giải thích, làm rõ bản chất, phân tích, so sánh (Ví dụ: "Phương án nào giải thích đúng...").
